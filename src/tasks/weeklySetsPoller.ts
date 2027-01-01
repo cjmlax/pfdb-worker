@@ -2,6 +2,7 @@ import { schedule as cronSchedule } from 'node-cron';
 import type { FastifyInstance } from 'fastify';
 import { config } from '../config';
 import { errorMessage, notifyPollerFailure } from '../notify';
+import { noteWeeklySetAdded } from './weeklySetImages';
 import {
   resolveTableId,
   teableCreateRecordById,
@@ -125,6 +126,7 @@ async function pollWeeklySets(log: FastifyInstance['log']): Promise<void> {
 
     await teableCreateRecordById(tableId, fields);
     log.info(`Weekly sets poll: created ${latest.weekId} "${latest.name}" (chron ${nextChron})`);
+    noteWeeklySetAdded(log);
   } catch (err) {
     fail(log, `failed: ${errorMessage(err)}`, { err });
   }

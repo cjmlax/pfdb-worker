@@ -156,6 +156,17 @@ const SCHEMA = `
     exported_at TEXT NOT NULL
   );
 
+  -- The stored picture of each weekly set (see tasks/weeklySetImages.ts).
+  CREATE TABLE IF NOT EXISTS weekly_set_images (
+    record_id  TEXT PRIMARY KEY,
+    hash       TEXT NOT NULL,
+    width      INTEGER NOT NULL,
+    height     INTEGER NOT NULL,
+    frames     INTEGER NOT NULL,
+    cols       INTEGER NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+
   -- In-flight account-linking attempts (see routes/links.ts). nonce_hash ties
   -- the callback to the browser that started it.
   CREATE TABLE IF NOT EXISTS link_intents (

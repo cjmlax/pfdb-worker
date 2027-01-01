@@ -156,6 +156,35 @@ export async function teableListRecords(tableId: string): Promise<{ id: string; 
   }
 }
 
+// All records in their default order, keyed by dbFieldName — the same request
+// shape the website makes, so indexes into these lists match what it saw.
+export async function teableListByDbName(tableName: string, filter?: object): Promise<{ id: string; fields: Record<string, unknown> }[]> {
+  const tableId = await resolveTableId(tableName);
+  const out: { id: string; fields: Record<string, unknown> }[] = [];
+  const take = 1000;
+  for (let skip = 0; ; skip += take) {
+    const q = new URLSearchParams({ fieldKeyType: 'dbFieldName', take: String(take), skip: String(skip) });
+    if (filter) q.set('filter', JSON.stringify(filter));
+    const res = await fetch(`${config.teable.baseUrl}/api/table/${tableId}/record?${q}`, { headers: authHeader() });
+    if (!res.ok) throw new Error(`${tableName} fetch failed (${res.status})`);
+    const records = ((await res.json()) as { records?: { id: string; fields?: Record<string, unknown> }[] }).records ?? [];
+    for (const r of records) out.push({ id: r.id, fields: r.fields ?? {} });
+    if (records.length < take) return out;
+  }
+}
+
+// When each named table last changed, in the order asked. One small request.
+export async function teableModifiedTimes(tableNames: string[]): Promise<string[]> {
+  const res = await fetch(`${config.teable.baseUrl}/api/base/${config.teable.baseId}/table`, { headers: authHeader() });
+  if (!res.ok) throw new Error(`Teable table list failed (${res.status})`);
+  const tables = (await res.json()) as { name: string; lastModifiedTime?: string }[];
+  return tableNames.map((name) => {
+    const time = tables.find((t) => t.name === name)?.lastModifiedTime;
+    if (!time) throw new Error(`Teable gave no modified time for "${name}".`);
+    return time;
+  });
+}
+
 // Finds the current maximum numeric value of a field across all records in a table.
 // Used to compute the next sequential value (max + 1) before creating a new record.
 export async function teableGetMaxNumber(tableId: string, fieldId: string): Promise<number> {

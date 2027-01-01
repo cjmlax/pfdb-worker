@@ -3,9 +3,10 @@ import {
 } from '@aws-sdk/client-s3';
 import { config } from './config';
 
-// Submission screenshots live in the Garage bucket rather than on local disk, so
-// they're still there after the worker moves to the other node. Keys are plain
-// filenames ("<submission id>.webp", "<submission id>.orig.webp").
+// Submission screenshots and weekly set images live in the Garage bucket rather
+// than on local disk, so they're still there after the worker moves to the other
+// node. Screenshot keys are plain filenames ("<submission id>.webp",
+// "<submission id>.orig.webp"); set images are under "weekly-sets/".
 
 const s3 = new S3Client({
   endpoint: config.s3.endpoint || undefined,

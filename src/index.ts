@@ -13,10 +13,12 @@ import { registerAdminRoutes } from './routes/admin';
 import { registerAdminBadgeRoutes } from './routes/adminBadges';
 import { registerAdminAlertRoutes } from './routes/adminAlerts';
 import { registerImageRoutes } from './routes/image';
+import { registerWeeklySetImageRoutes } from './routes/weeklySetImages';
 import { registerModPairRoutes } from './routes/modPairs';
 import { registerZitadelActionRoutes } from './routes/zitadelActions';
 import { registerVersionPoller } from './tasks/versionPoller';
 import { registerWeeklySetsPoller } from './tasks/weeklySetsPoller';
+import { registerWeeklySetImages } from './tasks/weeklySetImages';
 import { registerFrogStatsCache } from './tasks/frogStatsCache';
 import { registerDailyFrog } from './tasks/dailyFrog';
 
@@ -44,6 +46,7 @@ async function main() {
   await registerAdminBadgeRoutes(app);
   await registerAdminAlertRoutes(app);
   await registerImageRoutes(app);
+  await registerWeeklySetImageRoutes(app);
   await registerModPairRoutes(app);
   await registerLinkRoutes(app);
   await registerZitadelActionRoutes(app);
@@ -54,6 +57,7 @@ async function main() {
   );
   registerVersionPoller(app.log);
   registerWeeklySetsPoller(app.log);
+  registerWeeklySetImages(app.log);
   registerFrogStatsCache(app.log);
   registerDailyFrog(app.log);
 }

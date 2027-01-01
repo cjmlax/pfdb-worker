@@ -104,6 +104,12 @@ export const config = {
     pollCron: opt('WEEKLY_SETS_POLL_CRON', '2 14 * * 1'), // Mondays at 2:02 PM ET
   },
 
+  weeklySetImages: {
+    // Pictures of the weekly sets are updated when their tables change, plus a full nightly check.
+    checkCron: opt('WEEKLY_SET_IMAGES_CHECK_CRON', '*/5 * * * *'), // every 5 minutes
+    fullCron:  opt('WEEKLY_SET_IMAGES_FULL_CRON', '30 4 * * *'),   // daily at 4:30 AM
+  },
+
   frogStats: {
     // Home page frog count + highest value, cached in memory and recomputed on this schedule.
     refreshCron: opt('FROG_STATS_REFRESH_CRON', '0 5 * * *'), // daily at 5 AM

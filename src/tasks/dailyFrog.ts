@@ -2,7 +2,7 @@ import { schedule as cronSchedule } from 'node-cron';
 import type { FastifyInstance } from 'fastify';
 import { config } from '../config';
 import { errorMessage, notifyPollerFailure } from '../notify';
-import { authHeader, resolveFieldId, resolveTableId } from '../teable';
+import { resolveFieldId, resolveTableId, teableListByDbName as listByDbName } from '../teable';
 
 // PFDB Frog of the Day. The pick is a pure function of the date and the
 // Breeds / Base Colors / Secondary Colors tables, so the worker computes it once
@@ -21,25 +21,6 @@ export interface DailyFrog {
   breedId: string;
   level:   number | null;
   frog: { id: string; frogId: string; value: number | null; speed: number | null; stamina: number | null } | null;
-}
-
-type Rec = { id: string; fields: Record<string, unknown> };
-
-// All records in their default order, keyed by dbFieldName — the same request
-// shape the website makes, so indexes into these lists match what it saw.
-async function listByDbName(tableName: string, filter?: object): Promise<Rec[]> {
-  const tableId = await resolveTableId(tableName);
-  const out: Rec[] = [];
-  const take = 1000;
-  for (let skip = 0; ; skip += take) {
-    const q = new URLSearchParams({ fieldKeyType: 'dbFieldName', take: String(take), skip: String(skip) });
-    if (filter) q.set('filter', JSON.stringify(filter));
-    const res = await fetch(`${config.teable.baseUrl}/api/table/${tableId}/record?${q}`, { headers: authHeader() });
-    if (!res.ok) throw new Error(`${tableName} fetch failed (${res.status})`);
-    const records = ((await res.json()) as { records?: { id: string; fields?: Record<string, unknown> }[] }).records ?? [];
-    for (const r of records) out.push({ id: r.id, fields: r.fields ?? {} });
-    if (records.length < take) return out;
-  }
 }
 
 function linkId(val: unknown): string | null {

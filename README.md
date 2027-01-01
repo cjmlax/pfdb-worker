@@ -90,6 +90,8 @@ Its compose service and env file live in `pfdb-infra` (`stacks/pfdb-app`).
 | POST | `/api/admin/:id/reject` | admin | discard the submission |
 | POST | `/api/admin/batch/:batchId/approve` | admin | push every pending item of a batch; per-item results |
 | POST | `/api/admin/batch/:batchId/reject` | admin | discard every pending item of a batch |
+| GET  | `/api/weekly-images` | public | which stored picture each weekly set uses |
+| GET  | `/api/weekly-images/:file` | public | a weekly set's still or animation sheet (WebP) |
 | GET  | `/healthz` | public | health check |
 
 ## Reviewing without the web UI
@@ -128,6 +130,17 @@ else, the Account page runs Zitadel's intent flow through the worker
 `pfdb-worker` machine user (`src/zitadel.ts`) and stores the platform names, so
 users can pick one as their public display name. A provider account that has
 already signed in on its own is a separate PFDB account and can't be linked.
+
+## Weekly set images
+
+The worker draws a picture of every weekly set for the site's Weekly Sets page
+(`src/tasks/weeklySetImages.ts`, `src/setImage.ts`) and stores it in Garage under
+`weekly-sets/`. It redraws a set only when its frogs, their colors, their sprites
+or the drawing code change. The first run draws every past set.
+
+`src/frogArt.ts` is shared with `pfdb-site` (`src/utils/frogArt.ts`), and the two
+copies must match. After changing how frogs look, copy the file across and raise
+`FROG_ART_VERSION`. `assets/` holds copies of the site's `public/sprites`.
 
 ## Screenshots
 
