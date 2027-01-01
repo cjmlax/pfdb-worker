@@ -21,14 +21,14 @@ const SET_NAME_FIELD_ID  = 'fldGxycvkmQqAM1ACak';
 const SET_CHRON_FIELD_ID = 'fldaGzZa0KXnxP6HHYm';
 
 const FROG_FIELD_IDS = [
-  'fldRIvXvkq7FC4w7BZ7', // Frog A
-  'fldfc9j6HBvPwlnoUEj', // Frog B
-  'fldAN1uTnT1uzz1TtgI', // Frog C
-  'fldyxjg67HhOS6zRzgv', // Frog D
-  'fldt55ft0SzhSfofuz9', // Frog E
-  'fldH2VSg3XE8bmTLrXr', // Frog F
-  'fldQ8hL7rZFBiAIoywb', // Frog G
-  'fldHAl67k7o9GQwB1n4', // Frog H
+  'fldRIvXvkq7FC4w7BZ7', // Frog 1
+  'fldfc9j6HBvPwlnoUEj', // Frog 2
+  'fldAN1uTnT1uzz1TtgI', // Frog 3
+  'fldyxjg67HhOS6zRzgv', // Frog 4
+  'fldt55ft0SzhSfofuz9', // Frog 5
+  'fldH2VSg3XE8bmTLrXr', // Frog 6
+  'fldQ8hL7rZFBiAIoywb', // Frog 7
+  'fldHAl67k7o9GQwB1n4', // Frog 8
 ] as const;
 
 interface ParsedSet {

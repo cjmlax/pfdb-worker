@@ -20,7 +20,7 @@ import { teableListByDbName, teableModifiedTimes } from '../teable';
 // The first pass draws every past set.
 
 const TABLES = ['Weekly Sets', 'Breeds', 'Base Colors', 'Secondary Colors'];
-const SLOTS = ['NameA', 'NameB', 'NameC', 'NameD', 'NameE', 'NameF', 'NameG', 'NameH'];
+const SLOTS = ['Name1', 'Name2', 'Name3', 'Name4', 'Name5', 'Name6', 'Name7', 'Name8'];
 const START_DELAY_MS = 45_000;
 // Time for Teable to fill in a new set's looked-up frog names.
 const NEW_SET_DELAY_MS = 15_000;
